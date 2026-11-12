@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Version>0.3.3</Version>
+    <GameVersion>1.22.0</GameVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </PropertyGroup>
   <ItemGroup>
@@ -48,7 +49,7 @@
 
   <Target Name="GenerateModInfo" BeforeTargets="Package" Condition="'$(Configuration)' == 'Release'">
     <MakeDir Directories="$(TargetDir)" />
-    <Exec Command="sed 's/@VERSION@/$(Version)/g' modinfo.json.in &gt; &quot;$(TargetDir)modinfo.json&quot;" />
+    <Exec Command="sed -e 's/@VERSION@/$(Version)/g' -e 's/@GAMEVERSION@/$(GameVersion)/g' modinfo.json.in &gt; &quot;$(TargetDir)modinfo.json&quot;" />
   </Target>
 
   <Target Name="Package" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Release'">

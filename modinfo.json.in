@@ -10,6 +10,6 @@
   "website": "https://github.com/VonZeeple/Signals",
   "version": "@VERSION@",
   "dependencies": {
-    "game": "1.22.0"
+    "game": "@GAMEVERSION@"
   }
 }
