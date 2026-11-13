@@ -23,23 +23,36 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
-      # 3. Download Vintage Story 1.22.0
-      - name: Download Vintage Story
+      # 3. Read the game version from the csproj
+      - name: Read game version
+        run: |
+          GAME_VERSION=$(sed -nE 's#.*<GameVersion>([^<]+)</GameVersion>.*#\1#p' signals.csproj)
+
+          if [ -z "$GAME_VERSION" ]; then
+            echo "ERROR: <GameVersion> not found in signals.csproj"
+            exit 1
+          fi
+
+          echo "Game version: $GAME_VERSION"
+          echo "GAME_VERSION=$GAME_VERSION" >> "$GITHUB_ENV"
+
+      # 4. Download Vintage Story
+      - name: Download Vintage Story ${{ env.GAME_VERSION }}
         run: |
           mkdir -p "$HOME/vintagestory"
 
           wget -O /tmp/vintagestory.tar.gz \
-            "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_1.22.0.tar.gz"
+            "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${GAME_VERSION}.tar.gz"
 
           tar -xzf /tmp/vintagestory.tar.gz \
             -C "$HOME/vintagestory"
 
-      # 4. Tell the project where Vintage Story is installed
+      # 5. Tell the project where Vintage Story is installed
       - name: Set Vintage Story path
         run: |
           echo "VINTAGE_STORY=$HOME/vintagestory" >> "$GITHUB_ENV"
 
-      # 5. Show what we downloaded
+      # 6. Show what we downloaded
       - name: Check Vintage Story files
         run: |
           echo "VINTAGE_STORY=$VINTAGE_STORY"
@@ -47,7 +60,7 @@ jobs:
           echo "Files:"
           find "$VINTAGE_STORY" -maxdepth 2 -type f | sort
 
-      # 6. Verify the DLLs Signals needs
+      # 7. Verify the DLLs Signals needs
       - name: Check required DLLs
         run: |
           test -f "$VINTAGE_STORY/VintagestoryAPI.dll"

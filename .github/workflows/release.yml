@@ -40,27 +40,42 @@ jobs:
           dotnet-version: "10.0.x"
 
       # ------------------------------------------------------------
-      # 3. Download Vintage Story 1.22.0
+      # 3. Read the game version from the csproj
       # ------------------------------------------------------------
-      - name: Download Vintage Story 1.22.0
+      - name: Read game version
+        run: |
+          GAME_VERSION=$(sed -nE 's#.*<GameVersion>([^<]+)</GameVersion>.*#\1#p' signals.csproj)
+
+          if [ -z "$GAME_VERSION" ]; then
+            echo "ERROR: <GameVersion> not found in signals.csproj"
+            exit 1
+          fi
+
+          echo "Game version: $GAME_VERSION"
+          echo "GAME_VERSION=$GAME_VERSION" >> "$GITHUB_ENV"
+
+      # ------------------------------------------------------------
+      # 4. Download Vintage Story
+      # ------------------------------------------------------------
+      - name: Download Vintage Story ${{ env.GAME_VERSION }}
         run: |
           mkdir -p "$HOME/vintagestory"
 
           wget -O /tmp/vintagestory.tar.gz \
-            "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_1.22.0.tar.gz"
+            "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${GAME_VERSION}.tar.gz"
 
           tar -xzf /tmp/vintagestory.tar.gz \
             -C "$HOME/vintagestory"
 
       # ------------------------------------------------------------
-      # 4. Tell the project where Vintage Story is installed
+      # 5. Tell the project where Vintage Story is installed
       # ------------------------------------------------------------
       - name: Set Vintage Story path
         run: |
           echo "VINTAGE_STORY=$HOME/vintagestory" >> "$GITHUB_ENV"
 
       # ------------------------------------------------------------
-      # 5. Check that all required Vintage Story DLLs exist
+      # 6. Check that all required Vintage Story DLLs exist
       # ------------------------------------------------------------
       - name: Check Vintage Story dependencies
         run: |
@@ -77,7 +92,7 @@ jobs:
           echo "All required DLLs were found!"
 
       # ------------------------------------------------------------
-      # 6. Display the version we're going to release
+      # 7. Display the version we're going to release
       # ------------------------------------------------------------
       - name: Show release version
         env:
@@ -87,7 +102,7 @@ jobs:
           echo "Release tag: v$RELEASE_VERSION"
 
       # ------------------------------------------------------------
-      # 7. Build Mod
+      # 8. Build Mod
       # ------------------------------------------------------------
       - name: Build Mod
         env:
@@ -106,7 +121,7 @@ jobs:
             -p:Version="$RELEASE_VERSION"
 
       # ------------------------------------------------------------
-      # 8. Find the ZIP created by the build
+      # 9. Find the ZIP created by the build
       # ------------------------------------------------------------
       - name: Find release package
         id: package
@@ -131,7 +146,7 @@ jobs:
           echo "path=$PACKAGE" >> "$GITHUB_OUTPUT"
 
       # ------------------------------------------------------------
-      # 9. Create the GitHub Release
+      # 10. Create the GitHub Release
       #
       # gh release create will:
       #   - create tag v<version>
