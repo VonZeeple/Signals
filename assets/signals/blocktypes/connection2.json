@@ -38,7 +38,11 @@
             "states": [ "north", "east", "south", "west", "up", "down" ]
         }
     ],
-    "skipVariants": [ "*-north-north", "*-south-north", "*-north-south", "*-south-south", "*-east-east", "*-east-west", "*-west-east", "*-west-west" ],
+    "skipVariants": [
+        "*-north-north", "*-south-north", "*-north-south", "*-south-south",
+        "*-east-east", "*-east-west", "*-west-east", "*-west-west",
+        "*-up-up", "*-down-up", "*-up-down", "*-down-down"
+    ],
     "attributes": {
         "handbook": {
 			"extraSections": [
