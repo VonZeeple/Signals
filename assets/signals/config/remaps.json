@@ -1,0 +1,11 @@
+{
+  "signals:v0.3.5": [
+    "/bir remapq signals:blocksource-north-down signals:blocksource force",
+    "/bir remapq signals:connection2-west-south signals:connection2-north force",
+    "/bir remapq signals:connection2-up-west signals:connection2-east force",
+    "/bir remapq signals:connection2-east-north signals:connection2-south force",
+    "/bir remapq signals:connection2-down-east signals:connection2-west force",
+    "/bir remapq signals:connection2-east-down signals:connection2-up force",
+    "/bir remapq signals:connection2-east-up signals:connection2-down force"
+  ]
+}
