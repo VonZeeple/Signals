@@ -19,11 +19,11 @@
                 "stackingModel": "signals:block/insulator_pile",
                 "modelItemsToStackSizeRatio": 12,
                 "upSolid": false,
-                "stackingCapacity": 16,
+                "stackingCapacity": 30,
                 "transferQuantity": 1,
                 "bulkTransferQuantity": 4,
-                "maxFireable": 16,
-                "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.1875, "z2": 1 },
+                "maxFireable": 30,
+                "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.75, "z2": 1 },
                 "cbScaleYByLayer": 0
             }
         }
