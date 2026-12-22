@@ -16,5 +16,44 @@
     "type": "process",
     "command": "dotnet",
     "args": [ "build", "-c", "Release" ]
+  },{
+    "label": "Prepare test installs",
+    "group": "test",
+    "presentation": { "reveal": "silent" },
+    "problemMatcher": [],
+    "type": "shell",
+    "command": "bash ${workspaceFolder}/scripts/vs-prepare.sh"
+  },{
+    "label": "Prepare client test",
+    "dependsOn": [ "Build (Debug)" ],
+    "dependsOrder": "sequence",
+    "group": "test",
+    "presentation": { "reveal": "silent" },
+    "problemMatcher": [],
+    "type": "shell",
+    "command": "bash ${workspaceFolder}/scripts/vs-prepare.sh client"
+  },{
+    "label": "Prepare server test",
+    "dependsOn": [ "Build (Release)" ],
+    "dependsOrder": "sequence",
+    "group": "test",
+    "presentation": { "reveal": "silent" },
+    "problemMatcher": [],
+    "type": "shell",
+    "command": "bash ${workspaceFolder}/scripts/vs-prepare.sh server"
+  },{
+    "label": "Server test (headless)",
+    "group": "test",
+    "presentation": { "reveal": "always" },
+    "problemMatcher": [],
+    "type": "shell",
+    "command": "bash ${workspaceFolder}/scripts/vs-server-test.sh"
+  },{
+    "label": "Client test (local)",
+    "group": "test",
+    "presentation": { "reveal": "always" },
+    "problemMatcher": [],
+    "type": "shell",
+    "command": "bash ${workspaceFolder}/scripts/vs-client-test.sh"
   }]
 }

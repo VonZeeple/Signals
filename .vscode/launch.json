@@ -14,5 +14,32 @@
       ],
       "console": "internalConsole",
       "internalConsoleOptions": "openOnSessionStart",
+    },{
+      "name": "Client Test (.NET)",
+      "type":  "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Prepare client test",
+      "program": "${workspaceFolder}/_build/vs-client/Vintagestory",
+      "args": [
+        "--dataPath", "${workspaceFolder}/_build/client-data",
+        "--playStyle" , "preset-surviveandbuild",
+        "--openWorld" , "signals-testland",
+        "--addModPath", "${workspaceFolder}/bin/Debug/net10.0",
+        "--addOrigin" , "${workspaceFolder}/assets",
+      ],
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+    },{
+      "name": "Server Test (.NET, headless)",
+      "type":  "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Prepare server test",
+      "program": "${workspaceFolder}/_build/vs-server/VintagestoryServer",
+      "args": [
+        "--dataPath", "${workspaceFolder}/_build/server-data",
+        "--port", "42499",
+        "--addModPath", "${workspaceFolder}/_build/server-mod",
+      ],
+      "console": "integratedTerminal",
     }]
   }
